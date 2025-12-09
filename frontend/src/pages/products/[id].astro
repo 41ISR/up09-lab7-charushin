@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Используем серверный рендеринг вместо статической генерации
+export const prerender = false;
+
+const { id } = Astro.params;
+---
+
+<Layout title={`Product ${id}`}>
+  <div class="container-wide">
+    <h1>Product {id}</h1>
+    <p>This is a placeholder product page.</p>
+  </div>
+</Layout>
+

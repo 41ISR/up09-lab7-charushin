@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogPost from '../../components/BlogPost.astro';
+
+// Используем серверный рендеринг для работы с API
+export const prerender = false;
+
+// API URL
+const API_URL = import.meta.env.PUBLIC_API_URL || 'http://localhost:8000/api';
+
+// Загрузка статей с API
+let articles = [];
+try {
+  const response = await fetch(`${API_URL}/articles/`);
+  if (response.ok) {
+    const data = await response.json();
+    articles = data.map((article: any) => ({
+      id: article.id,
+      title: article.title,
+      date: article.created_at,
+      author: article.author_name || article.author,
+      desc: article.desc,
+      content: article.content || '',
+      tags: article.tags ? (typeof article.tags === 'string' ? article.tags.split(',').map((t: string) => t.trim()) : article.tags) : [],
+      image: article.image
+    }));
+  }
+} catch (error) {
+  console.warn('Failed to fetch from API:', error);
+}
+---
+
+<Layout title="Blog | All Posts">
+  <div class="container-wide">
+    <section class="mt-6 mb-7">
+      <h1 class="text-center mb-5">All Blog Posts</h1>
+      
+      {articles.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6">
+          {articles.map((article) => (
+            <a href={`/blog/${article.id}`} class="post-card-link">
+              <BlogPost 
+                article={article}
+                showActions={false}
+                actionButtons={[]}
+              />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="text-center">
+          <p>No articles available. Make sure the Django backend is running.</p>
+          <a href="/" class="btn btn-primary mt-4">Go to Home</a>
+        </div>
+      )}
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .post-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .post-card-link:hover .post-card {
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+  }
+</style>

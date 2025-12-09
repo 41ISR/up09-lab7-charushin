@@ -1,0 +1,100 @@
+---
+const { 
+  article,
+  showActions = false,
+  actionButtons = [],
+  meta = null
+} = Astro.props;
+
+const formatDate = (dateString) => {
+  if (!dateString) return '';
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', { 
+    month: 'short', 
+    day: 'numeric', 
+    year: 'numeric' 
+  });
+};
+
+const getButtonClass = (button) => {
+  switch(button.toLowerCase()) {
+    case 'reply': return 'reply';
+    case 'request': return 'request';
+    case 'promotions': return 'promotions';
+    case 'toggle': return 'toggle';
+    case 'website': return 'website';
+    case 'learning': return 'learning';
+    case 'recognition': return 'recognition';
+    case 'project': return 'project';
+    case 'reporting': return 'reporting';
+    case 'pre-processing': return 'pre-processing';
+    case 'welcome development': return 'reply';
+    case 'tools': return 'toggle';
+    case 'back': return 'website';
+    default: return '';
+  }
+};
+---
+
+<article class="post-card">
+  {article.image && (
+    <div class="post-card-image">
+      <img 
+        src={article.image.startsWith('http') ? article.image : `http://localhost:8000${article.image}`} 
+        alt={article.title}
+        loading="lazy"
+      />
+    </div>
+  )}
+  
+  <div class="post-card-header">
+    {meta && <h5 class="mb-2">{meta}</h5>}
+    <h3 class="post-card-title">
+      <strong>{article.title}</strong>
+    </h3>
+    
+    <div class="post-card-meta">
+      <span>{formatDate(article.date)}</span>
+      <span>•</span>
+      <span>By {article.author}</span>
+    </div>
+  </div>
+  
+  <div class="post-card-excerpt">
+    <p>{article.desc}</p>
+  </div>
+  
+  {article.tags && article.tags.length > 0 && (
+    <div class="post-tags">
+      {article.tags.slice(0, 3).map(tag => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+  )}
+  
+  {showActions && actionButtons.length > 0 && (
+    <div class="post-card-actions">
+      {actionButtons.map(button => (
+        <button class={`action-btn ${getButtonClass(button)}`}>
+          {button}
+        </button>
+      ))}
+    </div>
+  )}
+</article>
+
+<style>
+  .post-card-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .post-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
