@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BlogPost from '../components/BlogPost.astro';
+
+// Используем серверный рендеринг для работы с API
+export const prerender = false;
+
+// API URL - можно настроить через переменные окружения
+const API_URL = import.meta.env.PUBLIC_API_URL || 'http://localhost:8000/api';
+
+// Попытка загрузить данные с API
+let articles = [];
+try {
+  const response = await fetch(`${API_URL}/articles/`);
+  if (response.ok) {
+    const data = await response.json();
+    articles = data.map((article: any) => ({
+      id: article.id,
+      title: article.title,
+      date: article.created_at,
+      author: article.author_name || article.author,
+      desc: article.desc,
+      content: article.content || '',
+      tags: article.tags ? (typeof article.tags === 'string' ? article.tags.split(',').map((t: string) => t.trim()) : article.tags) : [],
+      image: article.image
+    }));
+  }
+} catch (error) {
+  console.warn('Failed to fetch from API, using fallback data:', error);
+  // Fallback данные
+  articles = [
+    {
+      id: 1,
+      title: "The Golden Age of Hip-Hop: When Lyricism Reigned Supreme",
+      date: "2025-04-15",
+      author: "Marcus Reynolds",
+      desc: "A look back at hip-hop's most innovative and influential period from the late 1980s to early 1990s.",
+      content: "The period from roughly 1986 to 1994...",
+      tags: ["HipHopHistory", "GoldenAge", "ClassicRap"]
+    },
+    {
+      id: 2,
+      title: "The Rise of Trap: From Southern Streets to Global Phenomenon",
+      date: "2025-04-18",
+      author: "Dominique Howard",
+      desc: "How trap music evolved from a regional sound to dominate global popular music.",
+      content: "Originating in the Southern United States...",
+      tags: ["TrapMusic", "SouthernHipHop", "Atlanta"]
+    },
+    {
+      id: 3,
+      title: "Kendrick Lamar: The Conscious Voice of a Generation",
+      date: "2025-04-21",
+      author: "Jamal Washington",
+      desc: "Examining the cultural impact of Pulitzer Prize-winning rapper Kendrick Lamar.",
+      content: "Emerging from Compton, California...",
+      tags: ["KendrickLamar", "ConceptAlbums", "PoliticalHipHop"]
+    },
+    {
+      id: 4,
+      title: "The Global Expansion of Hip-Hop Culture",
+      date: "2025-04-24",
+      author: "Sofia Rodriguez",
+      desc: "How hip-hop transformed from a local Bronx phenomenon to a worldwide cultural force.",
+      content: "What began in the 1970s...",
+      tags: ["GlobalHipHop", "CulturalExchange", "HipHopDiaspora"]
+    },
+    {
+      id: 5,
+      title: "The Evolution of Female Rap: Breaking Barriers and Making History",
+      date: "2025-04-27",
+      author: "Tanya Johnson",
+      desc: "Tracing the journey of women in hip-hop from the margins to the mainstream.",
+      content: "From the pioneering voices...",
+      tags: ["FemaleRappers", "WomenInHipHop", "GenderEquality"]
+    },
+    {
+      id: 6,
+      title: "Sampling: The Backbone of Hip-Hop Production",
+      date: "2025-04-30",
+      author: "Victor Ramirez",
+      desc: "How the art of sampling shaped hip-hop's sound and created legal challenges.",
+      content: "Sampling—the practice...",
+      tags: ["Sampling", "HipHopProduction", "BeatMaking"]
+    }
+  ];
+}
+
+const recentPosts = articles.slice(0, 2);
+const allPosts = articles.slice(2);
+---
+
+<Layout title="THE BLOG">
+  <div class="container-wide">
+    <!-- Hero Section -->
+    <section class="mt-6 mb-7">
+      <h1 class="text-center mb-3"># THE BLOG</h1>
+      <h2 class="text-center mb-5">Hip-Hop Culture & Music</h2>
+    </section>
+
+    <!-- Recent Posts -->
+    <section class="mb-7">
+      <h2>Recent blog posts</h2>
+      
+      {recentPosts.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {recentPosts.map((article) => (
+            <a href={`/blog/${article.id}`} class="post-card-link">
+              <BlogPost 
+                article={article}
+                showActions={true}
+                actionButtons={["Read More"]}
+              />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p>No recent posts available.</p>
+      )}
+    </section>
+
+    <!-- All Posts -->
+    <section class="mb-7">
+      <div class="flex items-center justify-between mb-5">
+        <h2>All blog posts</h2>
+        <a href="/blog" class="external-link">
+          <strong>View All Posts</strong>
+          <span>↗</span>
+        </a>
+      </div>
+
+      {allPosts.length > 0 ? (
+        allPosts.map((article) => (
+          <a href={`/blog/${article.id}`} class="post-card-link">
+            <BlogPost 
+              article={article}
+              showActions={true}
+              actionButtons={["Read More"]}
+            />
+          </a>
+        ))
+      ) : (
+        <p>No posts available.</p>
+      )}
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .post-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .post-card-link:hover .post-card {
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+  }
+  
+  @media (max-width: 768px) {
+    .md\:grid-cols-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

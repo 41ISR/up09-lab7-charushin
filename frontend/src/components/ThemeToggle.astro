@@ -1,0 +1,87 @@
+---
+// Компонент переключения темы
+---
+
+<button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+  <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script>
+  // Инициализация темы
+  (function() {
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIconSun = document.getElementById('theme-icon-sun');
+    const themeIconMoon = document.getElementById('theme-icon-moon');
+    const html = document.documentElement;
+    
+    if (!themeToggle || !themeIconSun || !themeIconMoon) return;
+    
+    // Проверяем сохраненную тему или системные настройки
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    // Устанавливаем начальную тему
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      html.classList.add('dark');
+      themeIconSun.style.display = 'none';
+      themeIconMoon.style.display = 'block';
+    } else {
+      themeIconSun.style.display = 'block';
+      themeIconMoon.style.display = 'none';
+    }
+    
+    // Обработчик переключения темы
+    themeToggle.addEventListener('click', () => {
+      if (html.classList.contains('dark')) {
+        // Переключаем на светлую тему
+        html.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeIconSun.style.display = 'block';
+        themeIconMoon.style.display = 'none';
+      } else {
+        // Переключаем на темную тему
+        html.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeIconSun.style.display = 'none';
+        themeIconMoon.style.display = 'block';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-primary);
+  }
+  
+  .theme-toggle-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--border-light);
+  }
+  
+  .theme-toggle-btn svg {
+    display: block;
+  }
+</style>

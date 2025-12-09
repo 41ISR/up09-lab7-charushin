@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About | THE BLOG">
+  <div class="container-wide">
+    <!-- Header -->
+    <section class="mt-6 mb-7">
+      <h1 class="text-center mb-3"># Your Name</h1>
+      <h2 class="text-center mb-5">Recent blog posts</h2>
+    </section>
+
+    <!-- Recent Posts -->
+    <section class="mb-7">
+      <div class="grid grid-cols-1 gap-6">
+        <!-- Post 1 -->
+        <div class="post-card">
+          <h5 class="mb-2">1st item: Last month</h5>
+          <h3 class="post-card-title">
+            <strong>UK readers present address</strong>
+          </h3>
+          <div class="post-card-excerpt">
+            <p>How does data and marketing experience in the web get a dialogue? And figures your message?</p>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="post-card">
+          <h5 class="mb-2">2nd item: Last month</h5>
+          <h3 class="post-card-title">
+            <strong>Kings (only to follow #1)</strong>
+          </h3>
+          <div class="post-card-excerpt">
+            <p>Listen, help, describe software practice, profile, sales, and big newsby. Help check it up.</p>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="post-card">
+          <h5 class="mb-2">3rd item: Last month</h5>
+          <h3 class="post-card-title">
+            <strong>Girls system for better Design User Interface</strong>
+          </h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="mb-7">
+      <div class="post-card">
+        <h2 class="mb-4">Climate Endgame: Exploring catastrophic climate change scenarios</h2>
+        
+        <div class="space-y-4">
+          <p>In our business, we always have level of unique expertise for challenges. In our internal network and digital networks, we are looking at ways that impact our business on future trends and opportunities. Our business has well positioned sustainability and has access to specific policies that are made. We need to focus on climate planning for issues related to climate change.</p>
+          
+          <p>A new culture is growing by putting ourselves into a range of topics and how to perform our work in current locations. It has great success in the world, but it has also been a challenge of creating sustainable solutions with our customers and their needs to provide people with diverse and appropriate skills. Moreover, these solutions contribute more quick reviews while establishing an understanding and deep process through understanding and offering.</p>
+          
+          <p class="font-bold">Declaring a path towards our customer partner, and improve the product's exposure to cost incurred or losses taken away.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Structures -->
+    <section class="mb-7">
+      <h2 class="mb-5"># Common Grid Structures in Websites and Interfaces</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Activity -->
+        <div class="card">
+          <h6 class="mb-2">Activity / activities</h6>
+          <h4 class="mb-3"><strong>Building your API stack</strong></h4>
+          <p class="text-sm">The use of ESTEM APIs helps connect to a site structure. For example, cutting up money...</p>
+        </div>
+
+        <!-- CLUMM MOULAR -->
+        <div class="card">
+          <h6 class="mb-2">CLUMM MOULAR</h6>
+          <h4 class="mb-3"><strong>Sensitive community links to cultures</strong></h4>
+        </div>
+
+        <!-- HIS ARCHIC -->
+        <div class="card">
+          <h6 class="mb-2">HIS ARCHIC</h6>
+          <h4 class="mb-3"><strong>Great for consumers and selling pages</strong></h4>
+        </div>
+
+        <!-- Contact -->
+        <div class="card">
+          <h6 class="mb-2">Contact agencies by importance</h6>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership -->
+    <section class="mb-7">
+      <div class="post-card">
+        <h5 class="mb-2">BIT Watch Leadership</h5>
+        <h3 class="post-card-title mb-2">
+          <strong>JESKOUS</strong>
+        </h3>
+        <div class="post-card-excerpt">
+          <p>No to make the decision it would be if it had been done. You know how to answer this question?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culture Posts -->
+    <section class="mb-7">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Post 4 -->
+        <div class="post-card">
+          <h5 class="mb-2">4th item: Last month</h5>
+          <h3 class="post-card-title mb-3">
+            <strong>BIT Watch Leadership</strong>
+          </h3>
+          <h6>JESKOUS</h6>
+          <div class="post-card-excerpt mt-3">
+            <p>No to make the decision it would be if it had been done. You know how to answer this question?</p>
+          </div>
+        </div>
+
+        <!-- Post 5 -->
+        <div class="post-card">
+          <h5 class="mb-2">5th item: Last month</h5>
+          <h3 class="post-card-title mb-3">
+            <strong>Culture</strong>
+          </h3>
+          <div class="post-tags">
+            <span class="tag">CLUMM</span>
+            <span class="tag">QUITTEN</span>
+          </div>
+        </div>
+
+        <!-- Post 6 -->
+        <div class="post-card">
+          <h5 class="mb-2">6th item: Last month</h5>
+          <h3 class="post-card-title mb-3">
+            <strong>Culture</strong>
+          </h3>
+          <div class="post-tags">
+            <span class="tag">CLUMM</span>
+            <span class="tag">QUITTEN</span>
+          </div>
+        </div>
+
+        <!-- Post 7 -->
+        <div class="post-card">
+          <h5 class="mb-2">7th item: Last month</h5>
+          <h3 class="post-card-title mb-3">
+            <strong>Culture</strong>
+          </h3>
+          <div class="post-tags">
+            <span class="tag">CLUMM</span>
+            <span class="tag">QUITTEN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .space-y-4 > * + * {
+    margin-top: 1rem;
+  }
+  
+  .font-bold {
+    font-weight: 700;
+  }
+  
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @media (max-width: 768px) {
+    .md\:grid-cols-4,
+    .md\:grid-cols-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
